@@ -1,0 +1,76 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Global safety net - Default deny everything
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper: enforce secure non-poisonous document IDs
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Helper: is user authenticated
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Helper: validate schema boundaries and types for CrawlSnapshot
+    function isValidCrawlSnapshot(data) {
+      return data.keys().hasAll(['id', 'name', 'timestamp', 'ownerId']) 
+        && data.keys().size() <= 12
+        && data.id is string
+        && data.id.size() <= 128
+        && data.name is string
+        && data.name.size() <= 256
+        && data.ownerId is string
+        && data.ownerId == request.auth.uid
+        && data.timestamp is string
+        && (!data.keys().hasAny(['pageLimit']) || data.pageLimit is int)
+        && (!data.keys().hasAny(['pagesScanned']) || data.pagesScanned is int)
+        && (!data.keys().hasAny(['totalVideos']) || data.totalVideos is int)
+        && (!data.keys().hasAny(['onlineCount']) || data.onlineCount is int)
+        && (!data.keys().hasAny(['offlineCount']) || data.offlineCount is int)
+        && (!data.keys().hasAny(['job']) || data.job is map);
+    }
+
+    // Helper: validate schema boundaries and types for OAuthSession
+    function isValidOAuthSession(data) {
+      return data.keys().hasAll(['userId', 'token'])
+        && data.keys().size() <= 6
+        && data.userId is string
+        && data.userId == request.auth.uid
+        && data.token is string
+        && data.token.size() >= 10;
+    }
+
+    // Collection: Saved Crawl Snapshots
+    match /snapshots/{snapshotId} {
+      allow read: if isSignedIn() && (resource == null || resource.data.ownerId == request.auth.uid);
+      
+      allow create: if isSignedIn() 
+        && isValidId(snapshotId)
+        && snapshotId == request.resource.data.id
+        && isValidCrawlSnapshot(request.resource.data);
+
+      allow update: if isSignedIn()
+        && isValidCrawlSnapshot(request.resource.data)
+        && resource.data.ownerId == request.auth.uid
+        && request.resource.data.id == resource.data.id
+        && request.resource.data.ownerId == resource.data.ownerId
+        && (
+          // Action: Normal properties update (immutable validation already verified above)
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'pageLimit', 'pagesScanned', 'totalVideos', 'onlineCount', 'offlineCount', 'job', 'timestamp'])
+        );
+
+      allow delete: if isSignedIn() && (resource == null || resource.data.ownerId == request.auth.uid);
+    }
+
+    // Collection: Saved OAuth Sessions for auto-connection
+    match /oauth_sessions/{userId} {
+      allow read, write: if isSignedIn() && userId == request.auth.uid;
+    }
+  }
+}

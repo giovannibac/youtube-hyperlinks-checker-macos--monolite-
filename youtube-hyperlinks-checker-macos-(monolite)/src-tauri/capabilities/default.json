@@ -1,0 +1,9 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "identifier": "default",
+  "description": "Capabilities predefinite per l'interazione con l'host",
+  "windows": ["main"],
+  "permissions": [
+    "core:default"
+  ]
+}

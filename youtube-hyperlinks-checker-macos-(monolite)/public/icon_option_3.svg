@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Sfondo antico scuro -->
+  <rect width="512" height="512" rx="112" fill="#1a1a1a" />
+
+  <!-- Shutter Circolare di un obiettivo video/cinema -->
+  <circle cx="256" cy="256" r="180" fill="none" stroke="#b49e7a" stroke-width="6" stroke-opacity="0.2" />
+  
+  <!-- Lame dello shutter (Rappresenta l'obiettivo focalizzato, l'integrità totale) -->
+  <path d="M 256 76 L 256 120" stroke="#b49e7a" stroke-width="4" stroke-linecap="round" />
+  <path d="M 256 392 L 256 436" stroke="#b49e7a" stroke-width="4" stroke-linecap="round" />
+  <path d="M 76 256 L 120 256" stroke="#b49e7a" stroke-width="4" stroke-linecap="round" />
+  <path d="M 392 256 L 436 256" stroke="#b49e7a" stroke-width="4" stroke-linecap="round" stroke-opacity="0.4" />
+
+  <!-- Triangolo Play Centrale (Video) con asola di separazione per monitoraggio rotture -->
+  <!-- Pezzo superiore del Play (Integro) -->
+  <path d="M 190 170 L 320 256 L 190 256 Z" fill="#b49e7a" />
+  
+  <!-- Pezzo inferiore (Tratteggiato/Rotto/Monitorato) -->
+  <path d="M 190 270 L 320 256 L 270 340 L 190 340 Z" fill="#b49e7a" opacity="0.4" stroke="#b49e7a" stroke-width="4" stroke-dasharray="6 4" />
+
+  <!-- Icona di alert lampeggiante proprio sul frammento inferiore staccato -->
+  <g transform="translate(320, 256)">
+    <!-- Cerchio rosso dell'errore (Link rotto) -->
+    <circle cx="30" cy="50" r="14" fill="#ef4444" />
+    <!-- Punto esclamativo bianco all'interno -->
+    <path d="M 30 43 L 30 51 M 30 55 L 30 57" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+  </g>
+  
+  <!-- Spunta dorata piccola sopra per indicare l'integrità del resto del set -->
+  <g transform="translate(190, 150)">
+    <circle cx="0" cy="0" r="12" fill="#b49e7a" />
+    <path d="M -5 0 L -1 4 L 5 -3" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>

@@ -1,0 +1,82 @@
+{
+  "entities": {
+    "CrawlSnapshot": {
+      "title": "CrawlSnapshot",
+      "description": "A snapshot representing a crawled website check state.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "pageLimit": {
+          "type": "number"
+        },
+        "pagesScanned": {
+          "type": "number"
+        },
+        "totalVideos": {
+          "type": "number"
+        },
+        "onlineCount": {
+          "type": "number"
+        },
+        "offlineCount": {
+          "type": "number"
+        },
+        "job": {
+          "type": "object"
+        },
+        "ownerId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "timestamp",
+        "ownerId"
+      ]
+    },
+    "OAuthSession": {
+      "title": "OAuthSession",
+      "description": "Securely cached OAuth credentials to auto-reconnect Google Drive across devices and reloads.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "token": {
+          "type": "string"
+        },
+        "user": {
+          "type": "object"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "token"
+      ]
+    }
+  },
+  "firestore": {
+    "/snapshots/{snapshotId}": {
+      "schema": "CrawlSnapshot",
+      "description": "User's saved crawl snapshots, for easy sync across devices."
+    },
+    "/oauth_sessions/{userId}": {
+      "schema": "OAuthSession",
+      "description": "Cached Google Drive OAuth tokens mapped securely to actual users."
+    }
+  }
+}

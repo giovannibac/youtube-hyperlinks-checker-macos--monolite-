@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Sfondo scuro elegante e arrotondato in linea con l'identità del monitor -->
+  <rect width="512" height="512" rx="112" fill="#1a1a1a" />
+  
+  <!-- Cerchio esterno di scansione dell'integrità (unisce linee intere e tratteggiate) -->
+  <circle cx="256" cy="256" r="210" fill="none" stroke="#b49e7a" stroke-width="6" stroke-opacity="0.2" />
+  <circle cx="256" cy="256" r="210" fill="none" stroke="#b49e7a" stroke-width="6" stroke-dasharray="160 40 80 40" stroke-linecap="round" />
+
+  <!-- Cornice del monitor video o fotogramma di riferimento -->
+  <rect x="116" y="116" width="280" height="280" rx="40" fill="none" stroke="#b49e7a" stroke-width="6" stroke-opacity="0.15" />
+
+  <!-- PULSANTE PLAY STILIZZATO E SEZIONATO (Rappresenta: Video + Integrità + Rottura) -->
+  <!-- Parte sinistra dell'icona Play: Solida e Integra (Stato di video online e integro) -->
+  <path d="M 190 156 L 246 195 L 246 317 L 190 356 Z" fill="#b49e7a" />
+  
+  <!-- Parte destra (il vertice del Play): Separata da un varco diagnostico e tratteggiata (Rottura/Offline) -->
+  <path d="M 268 210 L 340 256 L 268 302 Z" fill="#b49e7a" opacity="0.65" stroke="#b49e7a" stroke-width="4" stroke-dasharray="6 4" />
+  
+  <!-- Segnale di allarme diagnostico ad alta visibilità poggiato sul vertice rotto -->
+  <circle cx="340" cy="256" r="12" fill="#ef4444" />
+  <circle cx="340" cy="256" r="22" fill="none" stroke="#ef4444" stroke-width="2" stroke-opacity="0.4" />
+
+  <!-- Linea del battito dell'integrità (con un varco in mezzo per indicare la diagnosi di link rotti) -->
+  <path d="M 160 400 L 210 400 L 225 380 L 238 420 L 250 400 L 352 400" fill="none" stroke="#b49e7a" stroke-width="4" stroke-linecap="round" />
+</svg>

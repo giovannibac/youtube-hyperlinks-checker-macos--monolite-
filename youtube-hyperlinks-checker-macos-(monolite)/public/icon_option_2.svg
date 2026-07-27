@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Sfondo scuro elegante e arrotondato -->
+  <rect width="512" height="512" rx="112" fill="#1a1a1a" />
+  
+  <!-- Scudo dell'Integrità (Esterno) - Rappresenta sicurezza e protezione dell'archivio -->
+  <path d="M 256 90 C 330 90, 390 120, 390 120 L 390 280 C 390 370, 256 422, 256 422 C 256 422, 122 370, 122 280 L 122 120 C 122 120, 182 90, 256 90 Z" 
+        fill="none" stroke="#b49e7a" stroke-width="8" stroke-linejoin="round" />
+
+  <!-- Triangolo Play Classico (Video) al centro dello scudo -->
+  <path d="M 216 186 L 316 256 L 216 326 Z" fill="#b49e7a" />
+
+  <!-- Segmento Monitor Diagnostico / "Rotto" ed Errori -->
+  <!-- Una sonda laser rossa orizzontale di scansione diagnostica che attraversa il play -->
+  <line x1="140" y1="256" x2="372" y2="256" stroke="#ef4444" stroke-width="4" stroke-dasharray="10 6" />
+  
+  <!-- Nodo di interruzione dell'integrità del segnale video sul bordo destro -->
+  <g transform="translate(390, 280)">
+    <circle cx="0" cy="0" r="14" fill="#ef4444" />
+    <path d="M -6 -6 L 6 6 M 6 -6 L -6 6" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" />
+  </g>
+
+  <!-- Simbolo di spunta dorata (Integro) sul bordo sinistro -->
+  <g transform="translate(122, 280)">
+    <circle cx="0" cy="0" r="14" fill="#b49e7a" />
+    <path d="M -6 0 L -2 4 L 6 -4" fill="none" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>

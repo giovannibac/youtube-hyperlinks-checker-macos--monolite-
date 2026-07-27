@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1a1a1a" />
+    <title>Luis Bacalov — Archive Integrity Monitor</title>
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+    <link rel="icon" type="image/png" href="/icon.png" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="512x512" href="/icon-512.png" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="fallback-error" style="display: none; padding: 2rem; text-align: center; font-family: system-ui, sans-serif; color: #666; margin-top: 15vh;">
+      <h2 style="color: #111;">L'applicazione non si è caricata</h2>
+      <p style="margin-bottom: 2rem;">Il browser sta usando una versione obsoleta dell'app. Clicca il bottone qui sotto per forzare un aggiornamento.</p>
+      <button onclick="if('caches' in window){caches.keys().then(keys => Promise.all(keys.map(k => caches.delete(k)))).then(() => window.location.reload())}else{window.location.reload()}" style="padding: 12px 24px; background: #059669; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 14px;">
+        Forza Aggiornamento e Ricarica
+      </button>
+    </div>
+    <script>
+      window.addEventListener('error', function(e) {
+        if (window.__reactAppLoaded) return;
+        if (e.target && e.target.tagName === 'SCRIPT') {
+          document.getElementById('fallback-error').style.display = 'block';
+        }
+      }, true);
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

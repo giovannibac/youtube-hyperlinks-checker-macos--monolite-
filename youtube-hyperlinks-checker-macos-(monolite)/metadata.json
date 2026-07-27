@@ -1,0 +1,8 @@
+{
+  "name": "YouTube Hyperlinks Checker macOS",
+  "description": "Crawl https://luisbacalov.com/ or any target site to check if embedded YouTube videos are still online or have been removed.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

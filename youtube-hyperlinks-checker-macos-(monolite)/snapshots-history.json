@@ -1,0 +1,106 @@
+[
+  {
+    "id": "snap-anteprima-temporanea-123",
+    "name": "Report di Anteprima (Foto di Prova)",
+    "timestamp": "2026-06-14T14:40:00.000Z",
+    "pageLimit": 20,
+    "pagesScanned": 4,
+    "totalVideos": 3,
+    "onlineCount": 2,
+    "offlineCount": 1,
+    "isTemporary": true,
+    "job": {
+      "id": "job-anteprima-temporanea-123",
+      "status": "completed",
+      "targetUrl": "https://luisbacalov.com",
+      "depthLimit": 3,
+      "pageLimit": 20,
+      "pagesDiscovered": 4,
+      "pagesScanned": 4,
+      "startTime": "2026-06-14T14:38:00.000Z",
+      "endTime": "2026-06-14T14:40:00.000Z",
+      "videos": [
+        {
+          "id": "S00ciUWdMlE",
+          "embedUrls": [
+            "https://www.youtube.com/embed/S00ciUWdMlE"
+          ],
+          "foundOnPages": [
+            "https://luisbacalov.com/produzione-artistica/madre-teresa"
+          ],
+          "status": {
+            "online": false,
+            "checking": false,
+            "title": "Caricamento dettagli video...",
+            "reason": "HTTP 403"
+          },
+          "positions": {
+            "https://luisbacalov.com/produzione-artistica/madre-teresa": 0
+          }
+        },
+        {
+          "id": "W1234567890",
+          "embedUrls": [
+            "https://www.youtube.com/embed/W1234567890"
+          ],
+          "foundOnPages": [
+            "https://luisbacalov.com/produzione-artistica/il-postino"
+          ],
+          "status": {
+            "online": true,
+            "checking": false,
+            "title": "Luis Bacalov - Il Postino Theme (Live)",
+            "author": "Luis Bacalov Official"
+          },
+          "positions": {
+            "https://luisbacalov.com/produzione-artistica/il-postino": 0
+          }
+        },
+        {
+          "id": "A9876543210",
+          "embedUrls": [
+            "https://www.youtube.com/embed/A9876543210"
+          ],
+          "foundOnPages": [
+            "https://luisbacalov.com/news/concerto-roma"
+          ],
+          "status": {
+            "online": true,
+            "checking": false,
+            "title": "Concerto all'Auditorium Parco della Musica",
+            "author": "Roma Events"
+          },
+          "positions": {
+            "https://luisbacalov.com/news/concerto-roma": 0
+          }
+        }
+      ],
+      "scannedPages": [
+        {
+          "url": "https://luisbacalov.com",
+          "title": "Luis Bacalov | Home",
+          "videosCount": 0,
+          "status": "scanned"
+        },
+        {
+          "url": "https://luisbacalov.com/produzione-artistica/madre-teresa",
+          "title": "Madre Teresa - Produzione Artistica",
+          "videosCount": 1,
+          "status": "scanned"
+        },
+        {
+          "url": "https://luisbacalov.com/produzione-artistica/il-postino",
+          "title": "Il Postino - Produzione Artistica",
+          "videosCount": 1,
+          "status": "scanned"
+        },
+        {
+          "url": "https://luisbacalov.com/news/concerto-roma",
+          "title": "Concerto all'Auditorium - News",
+          "videosCount": 1,
+          "status": "scanned"
+        }
+      ]
+    }
+  }
+]

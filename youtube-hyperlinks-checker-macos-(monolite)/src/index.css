@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", "Georgia", serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --color-art-gold: #b49e7a;
+  --color-art-dark: #1a1a1a;
+  --color-art-cream: #fcfaf7;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-art-cream);
+  color: var(--color-art-dark);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-serif-vintage {
+  font-family: var(--font-serif);
+}
+
+/* Custom fine lines and transitions matching the high artisan look */
+.art-divider {
+  border-color: rgba(26, 26, 26, 0.1);
+}
+
+.art-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(26, 26, 26, 0.08);
+  border-radius: 4px; /* less round for a more architectural feel */
+}
+
+.btn-artistic {
+  background-color: var(--color-art-dark);
+  color: #fcfaf7;
+  transition: all 0.2s ease-in-out;
+}
+.btn-artistic:hover {
+  background-color: var(--color-art-gold);
+}
+
+
